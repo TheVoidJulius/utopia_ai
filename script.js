@@ -47,13 +47,20 @@ async function detectMood() {
 }
 
 function renderSongs(songs) {
+  if (!Array.isArray(songs)) return;
   songs.forEach(song => {
     const card = document.createElement('div');
     card.className = 'song-card';
-    card.innerHTML = `
-      <p>🎵 ${song.title}</p>
-      <iframe src="${song.url}" allow="autoplay"></iframe>
-    `;
+
+    const title = document.createElement('p');
+    title.textContent = `🎵 ${song.title}`;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = song.url;
+    iframe.allow = 'autoplay';
+    iframe.title = song.title;
+
+    card.append(title, iframe);
     playerContainer.appendChild(card);
   });
 }
